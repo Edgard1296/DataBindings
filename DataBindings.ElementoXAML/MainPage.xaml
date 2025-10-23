@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DataBindings.ElementoXAML.MainPage">
+
+    <VerticalStackLayout>
+        <Border
+            Stroke="Gray"
+            Margin="8,0"
+            Padding="16">
+            <VerticalStackLayout>
+                <Label
+                Text="Escriba un texto:"/>
+                <Entry
+                    BackgroundColor="LightGray"
+                    TextChanged="OnEntryTextChanged"
+                    x:Name="TextEntry"/>
+        </VerticalStackLayout>
+        </Border>
+
+        <VerticalStackLayout>
+            <Label
+                Text="Aqui se ve que se esta escribiendo"/>
+            <Label
+                Text="Aqui se va a ver lo que escribe el ususario"
+                Padding="0,16"
+                HorizontalOptions="Center"
+                FontAttributes="Italic"
+                x:Name="TextLabel"/> 
+        </VerticalStackLayout>
+        
+        </VerticalStackLayout>
+    
+</ContentPage>
