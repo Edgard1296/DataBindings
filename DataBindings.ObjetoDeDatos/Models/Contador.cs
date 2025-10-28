@@ -1,9 +1,11 @@
 ﻿
+using System.ComponentModel;
+
 namespace DataBindings.ObjetoDeDatos.Models
 {
-    public class Contador
+    public class Contador : INotifyPropertyChanged
     {
-        private int conteo;
+        private int _conteo;
 
         public int Conteo
         {
@@ -13,6 +15,7 @@ namespace DataBindings.ObjetoDeDatos.Models
                 if (value != _conteo)
                 {
                     _conteo = value;
+                    OnPropertyChanged(nameof(Conteo));
                 }
             }
         }
@@ -30,5 +33,21 @@ namespace DataBindings.ObjetoDeDatos.Models
         {
             Conteo = 0;
         }
+
+        private void OnPropertyChanged(string propertyName)
+        {
+            //if (PropertyChanged != null)
+            //{
+            //    PropertyChanged(
+            //        this, 
+            //        new PropertyChangedEventArgs(propertyName));
+            //}
+            PropertyChanged?, Invoke(
+                this
+                new PropertyChangedEvenArgs(propertyName)
+                );
+        }
+
+            
     }
 }
