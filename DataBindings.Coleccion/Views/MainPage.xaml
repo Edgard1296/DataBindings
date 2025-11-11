@@ -36,13 +36,16 @@
 
         </Grid>
 
-        <ListView
+        <CollectionView
             Grid.Row="1"
             BackgroundColor="Beige"
+            ItemSource="{Binding Path=Origenes}"
             x:Name="OrigenesListView"
-            ItemSelected="OrigenesListView_ItemSelected">
+            SelectionChanged="OrigenesListView_SelectionChanged"
+            SelectionMode="Single"
+            EntryView="No se ha agregado ningun origen de paquete">
             
-        </ListView>
+        </CollectionView>
         
         <Grid
             Grid.Row="2"
